@@ -2,6 +2,9 @@
 
 
 
+## r30 (2026-12-04)
+- Live mode off after the first Christmas Truce stream: `WW_LIVE_MODE = false` in `public/assets/live-mode.js`, so weaselwonder.com shows the normal site again. /livemode/ stays in place for next time.
+- To do: flip live mode automatically when Studio goes live and ends (subin.live's website hook, or reading /api/channels/weaselwonder), and add Christmas Truce to the site's game list.
 ## r29 (2026-12-04)
 - Live mode: the home page sends visitors to /livemode/, a one-screen "Live now on SubIn" page for Christmas Truce (imagery from subin.live/games/christmastruce, weaselwonder avatar) with a Watch now button to subin.live/streamers/weaselwonder.
 - Switch: `public/assets/live-mode.js`, `WW_LIVE_MODE = true` (on) or `false` (normal site). `/?site` shows the normal site while live mode is on. Nothing else on the site changed.
