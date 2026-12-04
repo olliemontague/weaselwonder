@@ -2,6 +2,9 @@
 
 
 
+## r29 (2026-12-04)
+- Live mode: the home page sends visitors to /livemode/, a one-screen "Live now on SubIn" page for Christmas Truce (imagery from subin.live/games/christmastruce, weaselwonder avatar) with a Watch now button to subin.live/streamers/weaselwonder.
+- Switch: `public/assets/live-mode.js`, `WW_LIVE_MODE = true` (on) or `false` (normal site). `/?site` shows the normal site while live mode is on. Nothing else on the site changed.
 ## r28 (2026-11-27)
 - Corpse Crafter is now served from this repo: `public/corpsecrafter/builds/<build>.html`, chosen by `public/corpsecrafter/builds/current.json` (stable: r6). Same bytes as before (r6 archived from KV by the one-off workflow, sha256 in r6.html.sha256). The old KV copy is only a fallback.
 - `/corpsecrafter/source.html` shows the KV original (kept for reference).

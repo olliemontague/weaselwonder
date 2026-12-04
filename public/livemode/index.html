@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>weaselwonder is live now on SubIn · Christmas Truce</title>
+<meta name="description" content="weaselwonder is live on SubIn playing Christmas Truce: ragdoll football in no man's land, 1914. Watch, type in chat, or take a seat in the match.">
+<meta property="og:title" content="weaselwonder is live now on SubIn">
+<meta property="og:description" content="Playing Christmas Truce: No Man's Land Football. Watch now and take a seat in the match.">
+<meta property="og:image" content="https://weaselwonder.com/livemode/img/ct-nut-kick.jpg">
+<meta name="theme-color" content="#14142B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ct-nut-kick.jpg">
+<style>
+/* Live mode for weaselwonder.com (one screen, no scroll). Imagery and styling from subin.live/games/christmastruce.
+   Switch off: set WW_LIVE_MODE to false in /assets/live-mode.js. */
+:root{color-scheme:dark;--navy:#14142B;--panel:#1F1F3D;--line:#2E2E52;--paper:#F7F7FB;--grey:#A6A8C0;--orange:#FF6B35;--pink:#FF4F8B;--sepia:#E9D9B8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--navy);color:var(--paper);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.gk,h1,h2{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;letter-spacing:-0.02em;line-height:1.05;margin:0}
+.si{font-family:'IBM Plex Sans',sans-serif}
+a{color:inherit}
+.screen{position:relative;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
+.bg{position:absolute;inset:0 0 0 34%;z-index:-2;background:#2a241b url(img/ct-nut-kick.jpg) 50% 45%/cover no-repeat;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.1) translate(-1%,-1%)}}
+.screen::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 35%,rgba(20,20,43,.62) 44%,rgba(20,20,43,0) 62%),linear-gradient(0deg,var(--navy) 0%,rgba(20,20,43,0) 26%),linear-gradient(180deg,rgba(20,20,43,.7) 0%,rgba(20,20,43,0) 16%)}
+.pad{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:10px}
+.me{display:flex;align-items:center;gap:12px;text-decoration:none}
+.me img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--pink);box-shadow:0 0 0 4px rgba(255,79,139,.22)}
+.me b{display:block;font:600 21px/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.3px}
+.me small{display:block;font-size:13px;color:var(--grey)}
+.live{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:8px;background:var(--pink);color:var(--navy);font:700 13px/1 Inter,sans-serif;letter-spacing:.04em}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--navy);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.3}}
+.logo{margin-left:auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 24px/1 'Space Grotesk',sans-serif;letter-spacing:-0.03em}
+.logo svg{width:26px;height:26px}
+
+/* main */
+.main{display:flex;align-items:center;padding-top:8px;padding-bottom:8px}
+.in{max-width:600px;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,18px)}
+.kick{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:14px;color:var(--sepia)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,107,53,.25)}
+h1{font-size:clamp(44px,min(8vw,10vh),96px);color:#fff}
+h1 em{font-style:normal;color:var(--orange)}
+.game{font:500 clamp(19px,2.6vh,25px)/1.2 'Space Grotesk',sans-serif;color:var(--sepia)}
+.game b{color:#fff;font-weight:600}
+.lede{margin:0;font-size:clamp(15px,1.9vh,17px);color:#D9D8E6;max-width:52ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(31,31,61,.85);border:1px solid var(--line);font-size:14px;color:#D9D8E6}
+.steps li b{font:600 13px/1 'Space Grotesk',sans-serif;color:var(--orange)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 34px;border-radius:16px;background:var(--orange);color:var(--navy);font:600 24px/1 'Space Grotesk',sans-serif;text-decoration:none;box-shadow:0 14px 40px rgba(255,107,53,.35);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.btn svg{width:26px;height:26px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.note{font-size:14px;color:var(--grey);max-width:30ch;line-height:1.4}
+
+/* stills strip */
+.strip{display:flex;gap:10px;margin-top:6px}
+.strip figure{margin:0;width:150px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#2a241b}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* footer */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;padding-bottom:max(14px,env(safe-area-inset-bottom));font-size:13px;color:#8E90AC}
+.foot a{color:#C9C9DE;text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}
+
+@media (max-height:760px){.strip{display:none}}
+@media (max-height:620px){.steps{display:none}.lede{display:none}}
+@media (max-width:760px){
+  .bg{inset:0 0 auto 0;height:48%;animation:none;background-position:50% 45%}
+  .screen::after{background:linear-gradient(0deg,var(--navy) 0%,var(--navy) 52%,rgba(20,20,43,0) 72%),linear-gradient(180deg,rgba(20,20,43,.75) 0%,rgba(20,20,43,0) 20%)}
+  .main{align-items:flex-end}
+  .logo span{display:none}
+  .me img{width:44px;height:44px}
+  .me b{font-size:18px}
+  .live{height:26px;font-size:12px}
+  .strip{display:none}
+  .steps li{font-size:13px;padding:7px 10px}
+  .cta{flex-direction:column;align-items:stretch}
+  .btn{min-height:60px;font-size:22px}
+  .note{max-width:none;text-align:center}
+  .kick{font-size:13px}
+  .foot span{display:none}.foot{justify-content:center}
+}
+@media (max-width:760px) and (max-height:700px){.steps{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="bg" role="img" aria-label="Christmas Truce in-game shot: a boot catches a British soldier right in the truce as the ball rolls away"></div>
+
+  <header class="top pad">
+    <a class="me" href="https://subin.live/streamers/weaselwonder">
+      <img src="img/weaselwonder.jpg" alt="weaselwonder">
+      <span><b>weaselwonder</b><small>Streaming on SubIn</small></span>
+    </a>
+    <span class="live"><i></i>LIVE</span>
+    <a class="logo" href="https://subin.live/" aria-label="SubIn"><span>Sub<span class="si">I</span>n</span><svg viewBox="0 0 48 48" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 41V8l-9 10" stroke="#FF6B35"/><path d="M30 7v33l9-10" stroke="#FF4F8B"/></svg></a>
+  </header>
+
+  <main class="main pad">
+    <div class="in">
+      <span class="kick"><i></i>Christmas Day, 1914 · No man's land</span>
+      <h1>Live now on <em>Sub<span class="si">I</span>n</em></h1>
+      <p class="game">Playing <b>Christmas Truce</b>: No Man's Land Football</p>
+      <p class="lede">Both sides climb out of the trenches for a game of football in the frozen mud. Every foul raises the tension. Push it too far and the truce is over.</p>
+      <ul class="steps" aria-label="How it plays">
+        <li><b>1</b>Pick a side</li>
+        <li><b>2</b>Kick for real</li>
+        <li><b>3</b>Mind the tension</li>
+        <li><b>4</b>Truce over</li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="https://subin.live/streamers/weaselwonder">Watch now
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 41V8l-9 10"/><path d="M30 7v33l9-10"/></svg></a>
+        <span class="note">Type in chat, or tap SubIn on your phone to take a seat in the match.</span>
+      </div>
+      <div class="strip" aria-hidden="true">
+        <figure><img src="img/ct-late-goal.jpg" alt=""></figure>
+        <figure><img src="img/ct-mid-action.jpg" alt=""></figure>
+        <figure><img src="img/ct-shoot-out.jpg" alt=""></figure>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot pad">
+    <span>subin.live/streamers/weaselwonder</span>
+    <a href="/?site">Full weaselwonder site</a>
+  </footer>
+</div>
+</body>
+</html>
