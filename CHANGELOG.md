@@ -1,6 +1,9 @@
 # Changelog
 
-
+## r34 (2026-12-10)
+- Live mode is now automatic: `WW_LIVE_MODE = "auto"` in `public/assets/live-mode.js`. The home page asks `/api/subin-live` and sends visitors to /livemode/ only while weaselwonder is live on SubIn (SubIn Studio Go live -> subin.live -> signed hook to `/api/subin-hook`). Ending the stream brings the normal site back. `true` / `false` still force it on or off; `/?site` still shows the normal site.
+- Needs the `SUBIN_HOOK_SECRET` secret on this Worker, equal to subin.live's `HOOK_SECRET_WEASELWONDER`.
+- Also turns off the live mode left on since r33 (6 Dec).
 
 ## r30 (2026-12-04)
 - Live mode off after the first Christmas Truce stream: `WW_LIVE_MODE = false` in `public/assets/live-mode.js`, so weaselwonder.com shows the normal site again. /livemode/ stays in place for next time.
